@@ -1,20 +1,67 @@
-# Digital AI Strategy - Week 1
+# Digital AI Strategy - Multi-Week Course
 
 ## Course Overview
 
-Welcome to the **Digital AI Strategy** course! This repository contains materials and resources for Week 1, focusing on the **Foundations of IS, IT, Digital Platform, AI, and Business Strategy**.
+Welcome to the **Digital AI Strategy** course! This repository contains materials and resources for multiple weeks, with a configurable Streamlit application that supports different course weeks.
 
 ### What's Included
 
-- **DAIS_Week1_RAG.py**: Interactive Streamlit application with RAG (Retrieval Augmented Generation) capabilities
-- **Course Materials**: Vector database and supporting resources
+- **DAIS_Week2_RAG.py**: Interactive Streamlit application with RAG (Retrieval Augmented Generation) capabilities
+- **Week Selection**: Configurable interface supporting multiple course weeks
+- **Course Materials**: Vector databases and supporting resources for each week
 
 ## Getting Started
 
 1. Install dependencies: `pip install -r requirements.txt`
-2. Run the Streamlit app: `streamlit run DAIS_Week1_RAG.py`
-3. Enter your API key for your preferred LLM provider
-4. Start asking questions about Digital AI Strategy concepts!
+2. Run the Streamlit app: `streamlit run DAIS_Week2_RAG.py`
+3. Select your desired week from the dropdown in the sidebar
+4. Enter your API key for your preferred LLM provider
+5. Start asking questions about Digital AI Strategy concepts for that specific week!
+
+## 🗓️ Week Configuration System
+
+The application now supports multiple weeks through a configurable system:
+
+### Currently Available Weeks
+
+- **Week 1**: Foundations of IS, IT, Digital Platform, AI, and Business Strategy
+  - Directory: `./Week_1_31Aug2025/`
+  - Focus: Platform ecosystems, digital transformation, business strategy
+  
+- **Week 2**: Contemporary Digital Technologies Overview (AI, Chatbot, NLP)
+  - Directory: `./Week_2_16Sep2025/`  
+  - Focus: IBM Watson case study, human-AI collaboration
+
+### Adding New Weeks
+
+To add a new week, follow these steps:
+
+1. **Create the vector database directory** for the new week (e.g., `Week_3_23Sep2025/`)
+2. **Add week configuration** to the `WEEK_CONFIG` dictionary in `DAIS_Week2_RAG.py`:
+
+```python
+"Week 3": {
+    "title": "Week 3: Your Week Title Here",
+    "persist_directory": "./Week_3_23Sep2025",
+    "sample_questions": {
+        "Case Study References": [
+            {
+                "button_text": "🎭 Your Button Text",
+                "question": "Your sample question here"
+            },
+            # Add second question...
+        ],
+        "Simple Explanations": [
+            # Add two questions...
+        ],
+        "Class Preparation": [
+            # Add two questions...
+        ]
+    }
+}
+```
+
+3. **Generate course materials** for the week using the embedding creation process described below
 
 ## 🗄️ Vector Database Implementation
 
@@ -43,7 +90,7 @@ The application uses the following vector database setup:
 
 - **Embedding Model**: `all-MiniLM-L6-v2` (HuggingFace Sentence Transformers)
 - **Vector Store**: ChromaDB with local persistence
-- **Storage Location**: `./Week_1_31Aug2025/` directory
+- **Storage Location**: Configurable per week (e.g., `./Week_1_31Aug2025/`, `./Week_2_16Sep2025/`)
 - **Retrieval Method**: Similarity search with top-k results (k=5)
 
 ### Step-by-Step Guide: Generating Vector Embeddings
@@ -113,14 +160,11 @@ for i, doc in enumerate(results):
 
 #### Option 1: Using the Pre-built Database
 
-The repository includes a pre-built vector database in the `Week_1_31Aug2025` directory. To use it:
+The repository includes pre-built vector databases for different weeks. The application automatically loads the correct database based on your week selection:
 
-1. Ensure the directory exists and contains the ChromaDB files
-2. Update the `PERSIST_DIRECTORY` variable in `DAIS_Week1_RAG.py`:
-   ```python
-   PERSIST_DIRECTORY = "./Week_1_31Aug2025"
-   ```
-3. Run the application - it will automatically load the existing database
+1. Ensure the week directory exists and contains the ChromaDB files
+2. The `PERSIST_DIRECTORY` is automatically configured based on week selection
+3. Run the application - it will automatically load the database for the selected week
 
 #### Option 2: Creating Your Own Database
 
@@ -380,14 +424,13 @@ python create_embeddings.py --collection-name "week2_materials" week2/*.md
 | `--test-query` | Query to test the database with | `"digital strategy"` |
 | `--no-test` | Skip testing the vector database after creation | `false` |
 
-#### Integration with DAIS_Week1_RAG.py
+#### Integration with DAIS_Week2_RAG.py
 
-After creating your vector database with the helper script, update the `PERSIST_DIRECTORY` variable in `DAIS_Week1_RAG.py`:
+The week selection system automatically handles database configuration. To add a new week:
 
-```python
-# Update this line in DAIS_Week1_RAG.py
-PERSIST_DIRECTORY = "./your_custom_vectordb"  # Path from --db-path option
-```
+1. Create the vector database using the helper script
+2. Add the week configuration to the `WEEK_CONFIG` dictionary in `DAIS_Week2_RAG.py`
+3. The application will automatically handle the database path based on week selection
 
 #### Example Workflow
 
@@ -400,11 +443,11 @@ PERSIST_DIRECTORY = "./your_custom_vectordb"  # Path from --db-path option
 # Step 1: Create embeddings from your course materials
 python create_embeddings.py --chunk-size 800 --use-gpu course_materials/*.md
 
-# Step 2: Update DAIS_Week1_RAG.py to use your database
-# PERSIST_DIRECTORY = "./course_vectordb"
+# Step 2: Add the week configuration to DAIS_Week2_RAG.py
+# See the "Adding New Weeks" section above for details
 
 # Step 3: Run the Streamlit app
-streamlit run DAIS_Week1_RAG.py
+streamlit run DAIS_Week2_RAG.py
 ```
 
 #### Troubleshooting the Helper Script
