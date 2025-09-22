@@ -29,9 +29,96 @@ import os
 
 os.environ["PYTORCH_ENABLE_META_TENSOR"] = "0"
 
+# Week configuration dictionary
+WEEK_CONFIG = {
+    "Week 1": {
+        "title": "Week 1: Foundations of IS, IT, Digital Platform, AI, and Business Strategy",
+        "persist_directory": "./Week_1_31Aug2025",
+        "sample_questions": {
+            "Case Study References": [
+                {
+                    "button_text": "🎭 Platform Ecosystem Analysis",
+                    "question": "What are the key components of a digital platform ecosystem and how do they create value?"
+                },
+                {
+                    "button_text": "Digital Strategy Framework",
+                    "question": "How do traditional business strategies need to evolve for digital transformation?"
+                }
+            ],
+            "Simple Explanations": [
+                {
+                    "button_text": "🧒 Explain to a 13-year-old",
+                    "question": "Explain digital platforms like a marketplace that everyone can use - what makes them special?"
+                },
+                {
+                    "button_text": "🦸‍♂️ Superhero Platform Powers",
+                    "question": "If digital platforms were superpowers, what would their special abilities be?"
+                }
+            ],
+            "Class Preparation": [
+                {
+                    "button_text": "🧱 Digital Transformation",
+                    "question": "What are the fundamental differences between traditional IT systems and digital platforms?"
+                },
+                {
+                    "button_text": "Technical Concepts",
+                    "question": "What are the core technical concepts behind digital platform architecture?"
+                }
+            ]
+        }
+    },
+    "Week 2": {
+        "title": "Week 2: Contemporary Digital Technologies Overview, such as AI, Chatbot, NLP.",
+        "persist_directory": "./Week_2_16Sep2025",
+        "sample_questions": {
+            "Case Study References": [
+                {
+                    "button_text": "🎭 Case flow and Explanation",
+                    "question": "what can I learn from this session for overall digital and AI strategy course?"
+                },
+                {
+                    "button_text": "Human-AI partnership question",
+                    "question": "In the collaboration between MD Anderson's doctors and IBM Watson, what were the biggest challenges to the human-AI team? "
+                }
+            ],
+            "Simple Explanations": [
+                {
+                    "button_text": "🧒 Explain to a 13-year-old",
+                    "question": "Explain the learnings from this session to a thirteen year old"
+                },
+                {
+                    "button_text": "🦸‍♂️ Superhero Team Powers",
+                    "question": "If IBM Watson's cognitive computing was a superpower, what would be its kryptonite?"
+                }
+            ],
+            "Class Preparation": [
+                {
+                    "button_text": "🧱 Direct question on case decision",
+                    "question": "What were the key factors that led to the failure of the IBM Watson for Oncology project at MD Anderson, and what broader lessons does this case offer for the adoption of AI in high-stakes industries?"
+                },
+                {
+                    "button_text": "Technical Concepts",
+                    "question": "What are the technical concepts covered in this case? Explain in simple terms too"
+                }
+            ]
+        }
+    }
+}
+
 st.title("Course : Digital AI strategy")
 
-st.subheader ("Week 2: Contemporary Digital Technologies Overview, such as AI, Chatbot, NLP.")
+# Week selection dropdown in sidebar
+selected_week = st.sidebar.selectbox(
+    "Select Week:",
+    options=list(WEEK_CONFIG.keys()),
+    index=1  # Default to Week 2 for backward compatibility
+)
+
+# Get the configuration for the selected week
+week_config = WEEK_CONFIG[selected_week]
+
+# Display the week-specific subheader
+st.subheader(week_config["title"])
 
 # Sidebar: Choose provider & keys
 provider = st.sidebar.selectbox(
@@ -64,8 +151,8 @@ st.sidebar.markdown(
 
 ### Change the below chroma DB path for changing the the vector DB
 
-# Load prebuilt chroma DB path 
-PERSIST_DIRECTORY = "./Week_2_16Sep2025"
+# Load prebuilt chroma DB path - now configurable per week
+PERSIST_DIRECTORY = week_config["persist_directory"]
 
 ### --------------------
 
@@ -73,53 +160,59 @@ PERSIST_DIRECTORY = "./Week_2_16Sep2025"
 with st.expander("💡 Sample Questions", expanded=False):
     st.markdown("### Get started with these example questions:")
     
-    # Inference based
+    # Generate sample questions dynamically from configuration
+    sample_questions = week_config["sample_questions"]
+    
+    # Case Study References
     st.markdown("**🦸 Case Study References**")
     col1, col2 = st.columns(2)
     
+    case_study_questions = sample_questions["Case Study References"]
     with col1:
-        if st.button("🎭 Case flow and Explanation", key="q1"):
+        if st.button(case_study_questions[0]["button_text"], key="q1"):
             if 'sample_question' not in st.session_state:
                 st.session_state.sample_question = None
-            st.session_state.sample_question = "what can I learn from this session for overall digital and AI strategy course?"
+            st.session_state.sample_question = case_study_questions[0]["question"]
     
     with col2:
-        if st.button("Human-AI partnership question", key="q2"):
+        if st.button(case_study_questions[1]["button_text"], key="q2"):
             if 'sample_question' not in st.session_state:
                 st.session_state.sample_question = None
-            st.session_state.sample_question = "In the collaboration between MD Anderson's doctors and IBM Watson, what were the biggest challenges to the human-AI team? "
+            st.session_state.sample_question = case_study_questions[1]["question"]
     
     # Simple Explanations
     st.markdown("**👶 Simple Explanations**")
     col3, col4 = st.columns(2)
     
+    simple_questions = sample_questions["Simple Explanations"]
     with col3:
-        if st.button("🧒 Explain to a 13-year-old", key="q3"):
+        if st.button(simple_questions[0]["button_text"], key="q3"):
             if 'sample_question' not in st.session_state:
                 st.session_state.sample_question = None
-            st.session_state.sample_question = "Explain the learnings from this session to a thirteen year old"
+            st.session_state.sample_question = simple_questions[0]["question"]
     
     with col4:
-        if st.button("🦸‍♂️ Superhero Team Powers", key="q4"):
+        if st.button(simple_questions[1]["button_text"], key="q4"):
             if 'sample_question' not in st.session_state:
                 st.session_state.sample_question = None
-            st.session_state.sample_question = "If IBM Watson's cognitive computing was a superpower, what would be its kryptonite?"
+            st.session_state.sample_question = simple_questions[1]["question"]
     
-    # Class Prep
+    # Class Preparation
     st.markdown("**🔗 Class Preparation**")
     col5, col6 = st.columns(2)
     
+    class_prep_questions = sample_questions["Class Preparation"]
     with col5:
-        if st.button("🧱 Direct question on case decision", key="q5"):
+        if st.button(class_prep_questions[0]["button_text"], key="q5"):
             if 'sample_question' not in st.session_state:
                 st.session_state.sample_question = None
-            st.session_state.sample_question = "What were the key factors that led to the failure of the IBM Watson for Oncology project at MD Anderson, and what broader lessons does this case offer for the adoption of AI in high-stakes industries?"
+            st.session_state.sample_question = class_prep_questions[0]["question"]
     
     with col6:
-        if st.button("Technical Concepts", key="q6"):
+        if st.button(class_prep_questions[1]["button_text"], key="q6"):
             if 'sample_question' not in st.session_state:
                 st.session_state.sample_question = None
-            st.session_state.sample_question = "What are the technical concepts covered in this case? Explain in simple terms too"
+            st.session_state.sample_question = class_prep_questions[1]["question"]
 
 model = None
 
